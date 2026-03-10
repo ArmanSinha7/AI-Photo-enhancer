@@ -1,0 +1,49 @@
+# ============================================================
+#  Photo Enhancer - Training Configuration (CPU / Windows Laptop)
+# ============================================================
+
+# ── Dataset ─────────────────────────────────────────────────
+dataset:
+  root: "dataset"        # path to your dataset folder
+  hr_size: 64            # small patches for CPU
+  scale: 2               # 2x upscaling (faster than 4x on CPU)
+  batch_size: 1          # must be 1 on CPU
+  num_workers: 0         # must be 0 on Windows (avoids crash)
+
+# ── Model ───────────────────────────────────────────────────
+model:
+  nf: 32                 # lightweight model for CPU
+  nb: 6                  # only 6 blocks (fastest setting)
+  gc: 16                 # small growth channels
+
+# ── Training ────────────────────────────────────────────────
+training:
+  epochs: 30
+  save_every: 5          # saves every 5 epochs
+  val_every: 5
+  log_every: 10          # shows progress every 10 steps
+
+  pretrain_epochs: 20
+  gan_epochs: 10
+
+  lr_g: 2.0e-4
+  lr_d: 1.0e-4
+  lr_decay_step: 10
+  lr_decay_gamma: 0.5
+  beta1: 0.9
+  beta2: 0.99
+
+# ── Loss weights ────────────────────────────────────────────
+losses:
+  pixel_weight: 1.0
+  percep_weight: 0.0     # DISABLED - stops the 548MB VGG download
+  gan_weight: 0.1
+  freq_weight: 0.05
+  color_weight: 0.05
+  gan_type: "vanilla"
+
+# ── Output ──────────────────────────────────────────────────
+output:
+  checkpoints: "checkpoints"
+  samples: "samples"
+  logs: "logs"
